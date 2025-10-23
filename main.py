@@ -1,16 +1,16 @@
 import asyncio
 import logging
-import sys
 
+import betterlogging
+from loader import dp, bot
 from handlers import setup_routers
 from middlewares import setup_middlewares
-from loader import dp, bot
 from utils.notify_admins import on_startup_notify
 from utils.set_bot_commands import set_default_commands
 
 
 async def main() -> None:
-    logging.basicConfig(level=logging.INFO, stream=sys.stdout)
+    betterlogging.basic_colorized_config(level=logging.INFO)
 
     # Middleware'larni ulash (throttling va boshqalar)
     setup_middlewares(dp, throttle_time=0.5)
