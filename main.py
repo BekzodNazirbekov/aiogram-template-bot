@@ -8,12 +8,8 @@ from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 from aiogram.filters import CommandStart
 from aiogram.types import Message
-from environs import Env
 
-env = Env()
-env.read_env()
-# Bot token can be obtained via https://t.me/BotFather
-TOKEN = env("BOT_TOKEN")
+from data import config
 
 # All handlers should be attached to the Router (or Dispatcher)
 
@@ -50,7 +46,7 @@ async def echo_handler(message: Message) -> None:
 
 async def main() -> None:
     # Initialize Bot instance with default bot properties which will be passed to all API calls
-    bot = Bot(token=TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+    bot = Bot(token=config.BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 
     # And the run events dispatching
     await dp.start_polling(bot)
