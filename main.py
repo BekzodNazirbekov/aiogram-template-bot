@@ -1,9 +1,19 @@
 import asyncio
 import logging
 import sys
+
+from aiogram import Router
+
+from middlewares import setup_middlewares
 from loader import dp, bot
 from utils.notify_admins import on_startup_notify
 from utils.set_bot_commands import set_default_commands
+
+# Router yaratish
+router = Router()
+
+# middleware-ni qo‘shish
+setup_middlewares(router)
 
 
 async def main() -> None:
